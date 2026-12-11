@@ -1,0 +1,93 @@
+canvas {
+  cursor: none;
+  border: 3px solid #d64b91;
+}
+div {
+  border: 3px solid #d64b91;
+}
+#gameCanvas {
+  background-image: url('./src/assets/pinkBackground.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+#game {
+  display: flex;
+  flex-direction: row;
+  /* align-items: center;
+  justify-content: center; */
+  text-align: center;
+}
+#stats {
+  display: flex;
+  flex-direction: column;
+  padding-right: 20px;
+  justify-content: center;
+  width: 20%;
+}
+h1 {
+}
+.rainbow-title-still {
+  font-size: 50px;
+  font-weight: 900;
+  font-family: 'Arial Rounded MT Bold', sans-serif;
+  text-align: center;
+
+  background: linear-gradient(
+    90deg,
+    #ff4da6,
+    #ff9933,
+    #66ccff,
+    #cc66ff,
+    #ff4da6
+  );
+
+  background-size: 100% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#net {
+  border: 2px solid #d64b91;
+}
+.rainbow-title {
+  font-size: 65px;
+  font-weight: 900;
+  font-family: 'Arial Rounded MT Bold', sans-serif;
+  text-align: center;
+  letter-spacing: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #ff4da6,
+    #ff9933,
+    #ffff66,
+    #66ff99,
+    #66ccff,
+    #cc66ff,
+    #ff4da6
+  );
+
+  background-size: 100% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbow 4s linear infinite;
+
+  filter: drop-shadow(3px 3px 0px #ffffff) drop-shadow(0px 0px 12px #ff66cc);
+}
+
+@keyframes rainbow {
+  to {
+    background-position: 300% center;
+  }
+}
+.pinkText {
+  color: #ff4da6;
+  font-size: 20px;
+}
+#als {
+  color: #ff4da6;
+  height: 60px;
+}
