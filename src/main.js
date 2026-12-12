@@ -3,6 +3,15 @@ import { checkCollision } from './collition.js'
 import { addPoints, levelIncrease } from './stats.js'
 
 //---------- Global Variables-----------------------------------
+const assets = import.meta.glob('./assets/*.png', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+function getAsset(name) {
+  return assets[`./assets/${name}.png`]
+}
 let gameOver = false
 let sparkles = []
 //global canvas variable
@@ -11,7 +20,7 @@ const ctx = canvas.getContext('2d')
 
 //global variable for net image
 const net = new Image()
-net.src = './src/assets/net.png'
+net.src = getAsset('net')
 
 let nextStartTime = performance.now()
 
@@ -26,10 +35,10 @@ let globalSpeed = 2
 
 //create the falling images array with starter images
 let fallingImages = [
-  createFallingImage('./src/assets/T1.png'),
-  createFallingImage('./src/assets/T2.png'),
-  createFallingImage('./src/assets/F1.png'),
-  createFallingImage('./src/assets/X1.png'),
+  createFallingImage(getAsset('T1')),
+  createFallingImage(getAsset('T2')),
+  createFallingImage(getAsset('F1')),
+  createFallingImage(getAsset('X1')),
 ]
 
 //divide the canvas into 6 sections and return a random x position within one of those sections
