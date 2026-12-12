@@ -1,23 +1,21 @@
 import './style.css'
 import { checkCollision } from './collition.js'
 import { addPoints, levelIncrease } from './stats.js'
+import { getAsset } from './assets.js'
 
 //---------- Global Variables-----------------------------------
-const assets = import.meta.glob('./assets/*.png', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
+// const assets = import.meta.glob('./assets/*.png', {
+//   eager: true,
+//   query: '?url',
+//   import: 'default',
+// })
 
-function getAsset(name) {
-  return assets[`./assets/${name}.png`]
-}
 let gameOver = false
 let sparkles = []
 //global canvas variable
 const canvas = document.getElementById('gameCanvas')
 const ctx = canvas.getContext('2d')
-
+// canvas.style.backgroundImage = `url(${getAsset('pinkBackground.png')})`
 //global variable for net image
 const net = new Image()
 net.src = getAsset('net')

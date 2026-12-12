@@ -1,3 +1,5 @@
+import { getAsset } from './assets.js'
+
 export const goodSass = [
   'I come back stronger than a 90s trend.',
   'Baubles on point!',
@@ -22,18 +24,18 @@ export const exSass = [
 ]
 
 export let imageQueue = [
-  './src/assets/AL.png',
-  './src/assets/X3.png',
-  './src/assets/D1.png',
-  './src/assets/F2.png',
-  './src/assets/F3.png',
-  './src/assets/F5.png',
-  './src/assets/X2.png',
-  './src/assets/F7.png',
-  './src/assets/D2.png',
-  './src/assets/D3.png',
-  './src/assets/F6.png',
-  './src/assets/F4.png',
+  getAsset('AL'),
+  getAsset('X3'),
+  getAsset('D1'),
+  getAsset('F2'),
+  getAsset('F3'),
+  getAsset('F5'),
+  getAsset('X2'),
+  getAsset('F7'),
+  getAsset('D2'),
+  getAsset('D3'),
+  getAsset('F6'),
+  getAsset('F4'),
 ]
 
 export function rotateArray(arr) {
