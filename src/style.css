@@ -6,7 +6,7 @@ div {
   border: 3px solid #d64b91;
 }
 #gameCanvas {
-  background-image: url('./src/assets/pinkBackground.png');
+  background-image: url('./assets/pinkBackground.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
