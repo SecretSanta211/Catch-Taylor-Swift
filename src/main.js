@@ -33,10 +33,10 @@ let globalSpeed = 2
 
 //create the falling images array with starter images
 let fallingImages = [
-  createFallingImage(getAsset('T1')),
-  createFallingImage(getAsset('T2')),
-  createFallingImage(getAsset('F1')),
-  createFallingImage(getAsset('X1')),
+  createFallingImage(getAsset('T1'), 'T1'),
+  createFallingImage(getAsset('T2'), 'T2'),
+  createFallingImage(getAsset('F1'), 'F1'),
+  createFallingImage(getAsset('X1'), 'X1'),
 ]
 
 //divide the canvas into 6 sections and return a random x position within one of those sections
@@ -82,7 +82,7 @@ function monitorLevel() {
     level++
     let newImage = levelIncrease(level)
     globalSpeed++
-    fallingImages.push(createFallingImage(newImage))
+    fallingImages.push(createFallingImage(newImage[0], newImage[1]))
     fallingImages.forEach((item) => {
       item.speed = globalSpeed + Math.random() * 2
     })
@@ -114,10 +114,10 @@ export function expandNet() {
 }
 
 // create the xmas baubles
-function createFallingImage(src) {
+function createFallingImage(src, name) {
   const image = new Image()
   image.src = src
-
+  image.imgname = name
   const item = {
     image: image,
     x: Math.random() * (canvas.width - 190),
@@ -193,7 +193,7 @@ function gameLoop() {
       // Wait one second before falling again
       item.startTime = performance.now() + 1000
 
-      addPoints(item.image.src)
+      addPoints(item.image.src, item.image.imgname)
     }
   })
   drawSparkles(ctx)

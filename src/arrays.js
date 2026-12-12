@@ -24,18 +24,18 @@ export const exSass = [
 ]
 
 export let imageQueue = [
-  getAsset('AL'),
-  getAsset('X3'),
-  getAsset('D1'),
-  getAsset('F2'),
-  getAsset('F3'),
-  getAsset('F5'),
-  getAsset('X2'),
-  getAsset('F7'),
-  getAsset('D2'),
-  getAsset('D3'),
-  getAsset('F6'),
-  getAsset('F4'),
+  [getAsset('AL'), 'AL'],
+  [getAsset('X3'), 'X3'],
+  [getAsset('D1'), 'D1'],
+  [getAsset('F2'), 'F2'],
+  [getAsset('F3'), 'F3'],
+  [getAsset('F5'), 'F5'],
+  [getAsset('X2'), 'X2'],
+  [getAsset('F7'), 'F7'],
+  [getAsset('D2'), 'D2'],
+  [getAsset('D3'), 'D3'],
+  [getAsset('F6'), 'F6'],
+  [getAsset('F4'), 'F4'],
 ]
 
 export function rotateArray(arr) {

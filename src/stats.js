@@ -9,11 +9,12 @@ let exes = 0
 let CountBad = 0
 let countgood = 0
 //add the accosiated points to total
-export function addPoints(src) {
+export function addPoints(src, imgname) {
+  console.log(imgname)
   let currentTotal = parseInt(document.getElementById('total').innerText)
   let add = 0
   //taylor baubles add points
-  if (src.includes('T')) {
+  if (imgname.includes('T')) {
     add = 2
     updateMessage(goodSass[countgood])
     if (countgood >= goodSass.length - 1) {
@@ -23,13 +24,13 @@ export function addPoints(src) {
     }
 
     //disney princesses add 5 points
-  } else if (src.includes('D')) {
+  } else if (imgname.includes('D')) {
     add = 5
     updateMessage('Disney Princess Bonus! +5')
     //3 Als and your out
-  } else if (src.includes('X')) {
+  } else if (imgname.includes('X')) {
     updateExs(src)
-  } else if (src.includes('AL')) {
+  } else if (imgname.includes('AL')) {
     //expand the bucket
     updateMessage('Weird Al Penalty!')
     expandNet()
