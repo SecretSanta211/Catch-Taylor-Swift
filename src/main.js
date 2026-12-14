@@ -136,8 +136,7 @@ export function expandNet() {
     const seconds = Math.ceil(remaining / 1000)
 
     // Draw countdown
-
-    notificationCtx.font = 'bold 0px Arial'
+    notificationCtx.font = 'bold 40px Arial'
     notificationCtx.fillStyle = '#ff4da6'
     notificationCtx.textAlign = 'center'
     notificationCtx.textBaseline = 'middle'
