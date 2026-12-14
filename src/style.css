@@ -25,8 +25,12 @@ div {
   justify-content: center;
   width: 20%;
 }
-h1 {
+
+#statsLand {
+  justify-content: right;
+  margin-left: 400px;
 }
+
 .rainbow-title-still {
   font-size: 50px;
   font-weight: 900;
