@@ -29,13 +29,12 @@ let mouseY = 700
 //global leel tracker
 let level = 0
 //speed increaser
-let globalSpeed = 2
+let globalSpeed = 0.5
 
 //create the falling images array with starter images
 let fallingImages = [
   createFallingImage(getAsset('T1'), 'T1'),
   createFallingImage(getAsset('T2'), 'T2'),
-  createFallingImage(getAsset('F1'), 'F1'),
   createFallingImage(getAsset('X1'), 'X1'),
 ]
 
@@ -83,10 +82,10 @@ function monitorLevel() {
   } else if (currentTotal > level * 10 + level) {
     level++
     let newImage = levelIncrease(level)
-    globalSpeed++
+    globalSpeed += 0.5
     fallingImages.push(createFallingImage(newImage[0], newImage[1]))
     fallingImages.forEach((item) => {
-      item.speed = globalSpeed + Math.random() * 2
+      item.speed = globalSpeed + Math.random() * 1
     })
     console.log('Level Up!', level, currentTotal)
   }
@@ -102,17 +101,63 @@ function drawNet() {
 
   ctx.drawImage(net, mouseX, mouseY, netWidth, netHeight)
 }
+const notificationCanvas = document.getElementById('notification')
+const notificationCtx = notificationCanvas.getContext('2d')
+
+let countdownFrame
+let countdownEnd
+
 export function expandNet() {
-  // Expand the net
   netWidth = 300
 
-  // Clear any existing timer
-  clearTimeout(netSizeTimer)
+  // Cancel any previous countdown
+  cancelAnimationFrame(countdownFrame)
 
-  // Return to normal after 3 seconds
-  netSizeTimer = setTimeout(() => {
-    netWidth = 150
-  }, 5000)
+  // Set countdown end time
+  countdownEnd = performance.now() + 5000
+
+  function updateCountdown() {
+    const remaining = countdownEnd - performance.now()
+
+    // Clear the canvas
+    notificationCtx.clearRect(
+      0,
+      0,
+      notificationCanvas.width,
+      notificationCanvas.height
+    )
+
+    if (remaining <= 0) {
+      netWidth = 150
+      return
+    }
+
+    // Calculate seconds remaining
+    const seconds = Math.ceil(remaining / 1000)
+
+    // Draw countdown
+
+    notificationCtx.font = 'bold 0px Arial'
+    notificationCtx.fillStyle = '#ff4da6'
+    notificationCtx.textAlign = 'center'
+    notificationCtx.textBaseline = 'middle'
+    notificationCtx.lineWidth = 3
+    notificationCtx.strokeStyle = 'white'
+    notificationCtx.strokeText(
+      seconds,
+      notificationCanvas.width / 2,
+      notificationCanvas.height / 2
+    )
+    notificationCtx.fillText(
+      seconds,
+      notificationCanvas.width / 2,
+      notificationCanvas.height / 2
+    )
+
+    countdownFrame = requestAnimationFrame(updateCountdown)
+  }
+
+  updateCountdown()
 }
 
 // create the xmas baubles
@@ -126,7 +171,7 @@ function createFallingImage(src, name) {
     y: -190,
     width: 190,
     height: 190,
-    speed: 2 + Math.random() * 2,
+    speed: 0.5 + Math.random() * 0.7,
     startTime: nextStartTime,
     waiting: false,
   }

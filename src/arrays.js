@@ -24,6 +24,7 @@ export const exSass = [
 ]
 
 export let imageQueue = [
+  [getAsset('F1'), 'F1'],
   [getAsset('AL'), 'AL'],
   [getAsset('T4'), 'T4'],
   [getAsset('X3'), 'X3'],
