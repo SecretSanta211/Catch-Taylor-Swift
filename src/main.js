@@ -9,7 +9,9 @@ import { getAsset } from './assets.js'
 //   query: '?url',
 //   import: 'default',
 // })
-
+console.log(
+  'Hi Megan, I am impressed that you know how to get to console, and with your secret santa detective skills'
+)
 let gameOver = false
 let sparkles = []
 //global canvas variable
@@ -87,7 +89,6 @@ function monitorLevel() {
     fallingImages.forEach((item) => {
       item.speed = globalSpeed + Math.random() * 1
     })
-    console.log('Level Up!', level, currentTotal)
   }
   requestAnimationFrame(monitorLevel)
 }
@@ -260,7 +261,6 @@ function getNewXPosition() {
     previous = randomSection
   }
   const sectionStart = sections[randomSection][1]
-  // console.log('sectionStart', sectionStart, 'randomSection', randomSection)
   return sectionStart
 }
 
@@ -307,7 +307,6 @@ export function stopGame() {
   gameOver = true
 
   let currentScore = parseInt(document.getElementById('total').innerText)
-  console.log(currentScore, highScore)
   if (currentScore > highScore) {
     saveHighScore(currentScore)
   }
@@ -315,8 +314,6 @@ export function stopGame() {
 }
 
 function saveHighScore(scoreToSave) {
-  console.log('in saveHighScore', scoreToSave)
-
   localStorage.setItem('highScore', scoreToSave)
 }
 export default stopGame

@@ -10,7 +10,6 @@ let CountBad = 0
 let countgood = 0
 //add the accosiated points to total
 export function addPoints(src, imgname) {
-  console.log(imgname)
   let currentTotal = parseInt(document.getElementById('total').innerText)
   let add = 0
   //taylor baubles add points
@@ -71,7 +70,6 @@ function updateMessage(message) {
 
 function updateExs(src) {
   exes++
-  console.log('count the ex ' + exes)
 
   let img = document.createElement('img')
   img.src = src
@@ -81,7 +79,6 @@ function updateExs(src) {
   if (exes == 1) {
     updateMessage(exSass[0])
   } else if (exes == 2) {
-    console.log(exSass[1])
     updateMessage(exSass[1])
   } else if (exes == 3) {
     document.getElementById('gameCanvas').style.display = 'none'
