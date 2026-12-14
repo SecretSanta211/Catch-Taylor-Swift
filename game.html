@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>catch-ts</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1 class="rainbow-title">Catch Taylor Swift</h1>
+      <div id="game">
+        <div id="stats">
+          <h4 class="rainbow-title-still">Level:<span id="level">1</span></h4>
+          <h4 class="rainbow-title-still">Points:<span id="total">0</span></h4>
+
+          <p class="pinkText">* <span id="messages"></span> *</p>
+          <p id="exes" class="pinkText"></p>
+          <p class="pinkText">Highest score: <span id="highScore"></span></p>
+          <p id="exs"></p>
+        </div>
+        <canvas id="gameCanvas" width="1500" height="800"></canvas>
+        <button id="restartBtn" style="display: none">Play Again</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

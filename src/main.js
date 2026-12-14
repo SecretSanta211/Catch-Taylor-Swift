@@ -27,7 +27,7 @@ let mouseX = 100
 let mouseY = 700
 
 //global leel tracker
-let level = 1
+let level = 0
 //speed increaser
 let globalSpeed = 2
 
@@ -78,7 +78,9 @@ canvas.addEventListener('mousemove', (e) => {
 
 function monitorLevel() {
   let currentTotal = parseInt(document.getElementById('total').innerText)
-  if (currentTotal > level * 10) {
+  if (currentTotal < 0) {
+    stopGame()
+  } else if (currentTotal > level * 10 + level) {
     level++
     let newImage = levelIncrease(level)
     globalSpeed++
